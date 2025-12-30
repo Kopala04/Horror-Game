@@ -1,0 +1,36 @@
+
+---
+
+# 📄 .gitignore
+
+```gitignore
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.pyc
+.env
+.venv/
+
+# Audio temp / large assets (optional)
+audio/raw/
+audio/temp/
+
+# Editor
+.vscode/
+.idea/
+
+# Misc
+.cache/
+dist/

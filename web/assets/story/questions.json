@@ -1,0 +1,594 @@
+{
+  "subject": "S-041",
+  "questions": [
+    {
+      "id": "intro_1",
+      "tier": 1,
+      "group": "calibration",
+      "tags": ["uncanny", "surveillance"],
+      "text": "STATE YOUR NAME.\n\n(We will call you what you admit to.)",
+      "choices": [
+        { "text": "I am {name}.", "tags": { "surveillance": 1 }, "claims": { "gave_name": true }, "beat": "reveal" },
+        { "text": "Call me whatever you want.", "tags": { "uncanny": 1 }, "claims": { "gave_name": false }, "beat": "pressure" },
+        { "text": "…", "tags": { "uncanny": 1 }, "claims": { "silent": true }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "cal_2",
+      "tier": 1,
+      "group": "calibration",
+      "tags": ["surveillance"],
+      "text": "WHEN YOU LOOK UP AT A CAMERA… DO YOU LOOK INTO THE LENS, OR AVOID IT?",
+      "choices": [
+        { "text": "Into the lens.", "tags": { "surveillance": 1 }, "claims": { "camera_comfort": true }, "beat": "reveal" },
+        { "text": "I avoid it.", "tags": { "surveillance": 2 }, "claims": { "camera_comfort": false }, "beat": "reveal" },
+        { "text": "I pretend it isn't there.", "tags": { "uncanny": 1, "surveillance": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "cal_3",
+      "tier": 1,
+      "group": "broad",
+      "tags": ["loss_of_control", "uncanny"],
+      "text": "DO YOU EVER FEEL LIKE YOU'RE WATCHING YOURSELF… FROM A PLACE BEHIND YOUR EYES?",
+      "choices": [
+        { "text": "Yes. Sometimes.", "tags": { "loss_of_control": 2, "uncanny": 1 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "uncanny": 1 }, "claims": { "dissociation": false }, "beat": "reveal" },
+        { "text": "I don't know.", "tags": { "loss_of_control": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "cal_4",
+      "tier": 1,
+      "group": "broad",
+      "tags": ["death"],
+      "text": "HOW OFTEN DO YOU THINK ABOUT DYING WHEN NOBODY IS ASKING?",
+      "choices": [
+        { "text": "Rarely.", "tags": { "death": 1 }, "beat": "reveal" },
+        { "text": "Often.", "tags": { "death": 2 }, "beat": "reveal" },
+        { "text": "Every day.", "tags": { "death": 3 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "cal_5",
+      "tier": 1,
+      "group": "broad",
+      "tags": ["claustrophobia"],
+      "text": "CLOSE YOUR EYES AND IMAGINE A ROOM WITH NO DOOR.\n\nDO YOU PANIC, OR GET QUIET?",
+      "choices": [
+        { "text": "Panic.", "tags": { "claustrophobia": 3 }, "beat": "reveal" },
+        { "text": "Get quiet.", "tags": { "claustrophobia": 2, "uncanny": 1 }, "beat": "pressure" },
+        { "text": "Neither. I get angry.", "tags": { "loss_of_control": 2, "claustrophobia": 1 }, "beat": "reveal" }
+      ]
+    },
+
+    {
+      "id": "broad_6",
+      "tier": 2,
+      "group": "broad",
+      "tags": ["contamination"],
+      "text": "WHAT FEELS WORSE:\n\nA) DIRT YOU CAN SEE\nB) DIRT YOU CAN'T PROVE IS THERE",
+      "choices": [
+        { "text": "A) Dirt I can see.", "tags": { "contamination": 1 }, "beat": "reveal" },
+        { "text": "B) Dirt I can't prove.", "tags": { "contamination": 2, "uncanny": 1 }, "beat": "pressure" },
+        { "text": "Both. I can't stop thinking about it.", "tags": { "contamination": 3 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "broad_7",
+      "tier": 2,
+      "group": "broad",
+      "tags": ["bugs"],
+      "text": "YOU FEEL A TICKLE ON YOUR SKIN.\n\nDO YOU SCRATCH FIRST OR LOOK FIRST?",
+      "choices": [
+        { "text": "Scratch first.", "tags": { "bugs": 2 }, "beat": "reveal" },
+        { "text": "Look first.", "tags": { "bugs": 1, "surveillance": 1 }, "beat": "reveal" },
+        { "text": "I freeze.", "tags": { "bugs": 3, "loss_of_control": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "broad_8",
+      "tier": 2,
+      "group": "broad",
+      "tags": ["surveillance"],
+      "text": "IF I TOLD YOU YOUR PHONE MIC WAS ON RIGHT NOW… WOULD YOU BELIEVE ME?",
+      "choices": [
+        { "text": "Yes.", "tags": { "surveillance": 2 }, "claims": { "mic_paranoia": true }, "beat": "reveal" },
+        { "text": "No.", "tags": { "surveillance": 1 }, "claims": { "mic_paranoia": false }, "beat": "reveal" },
+        { "text": "I would check anyway.", "tags": { "surveillance": 3 }, "claims": { "mic_paranoia": true }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "broad_9",
+      "tier": 2,
+      "group": "broad",
+      "tags": ["uncanny"],
+      "text": "HAVE YOU EVER SEEN A FACE THAT LOOKED HUMAN… BUT FELT WRONG?",
+      "choices": [
+        { "text": "Yes.", "tags": { "uncanny": 2 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "uncanny": 1 }, "beat": "reveal" },
+        { "text": "I try not to remember.", "tags": { "uncanny": 3 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "broad_10",
+      "tier": 2,
+      "group": "broad",
+      "tags": ["loss_of_control"],
+      "text": "DO YOU TRUST YOUR OWN MEMORY?",
+      "choices": [
+        { "text": "Yes.", "tags": { "loss_of_control": 1 }, "claims": { "memory_trust": true }, "beat": "reveal" },
+        { "text": "No.", "tags": { "loss_of_control": 2, "uncanny": 1 }, "claims": { "memory_trust": false }, "beat": "reveal" },
+        { "text": "Sometimes I feel like it edits itself.", "tags": { "loss_of_control": 3, "uncanny": 1 }, "claims": { "memory_trust": false }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_11",
+      "tier": 3,
+      "group": "broad",
+      "tags": ["death"],
+      "text": "WOULD YOU RATHER:\n\nA) KNOW THE DATE YOU DIE\nB) NEVER KNOW, BUT FEEL IT COMING",
+      "choices": [
+        { "text": "A) Know the date.", "tags": { "death": 2, "loss_of_control": 1 }, "beat": "reveal" },
+        { "text": "B) Feel it coming.", "tags": { "death": 3, "uncanny": 1 }, "beat": "pressure" },
+        { "text": "Neither. I refuse.", "tags": { "loss_of_control": 2 }, "beat": "reveal" }
+      ]
+    },
+
+    {
+      "id": "mid_12",
+      "tier": 3,
+      "group": "broad",
+      "tags": ["surveillance", "loss_of_control"],
+      "text": "IF SOMEONE COULD READ YOUR THOUGHTS FOR 10 SECONDS… WHAT WOULD YOU HIDE FIRST?",
+      "choices": [
+        { "text": "A memory.", "tags": { "surveillance": 1, "loss_of_control": 2 }, "beat": "reveal" },
+        { "text": "A desire.", "tags": { "surveillance": 2 }, "beat": "reveal" },
+        { "text": "The part of me that watches.", "tags": { "uncanny": 2, "loss_of_control": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_13",
+      "tier": 3,
+      "group": "broad",
+      "tags": ["claustrophobia"],
+      "text": "ELEVATOR STOPS BETWEEN FLOORS.\n\nDO YOU CALL FOR HELP OR SAVE AIR?",
+      "choices": [
+        { "text": "Call for help.", "tags": { "claustrophobia": 2 }, "beat": "reveal" },
+        { "text": "Save air.", "tags": { "claustrophobia": 3 }, "beat": "pressure" },
+        { "text": "I would pry the doors.", "tags": { "loss_of_control": 2, "claustrophobia": 1 }, "beat": "reveal" }
+      ]
+    },
+
+    {
+      "id": "mid_14",
+      "tier": 3,
+      "group": "broad",
+      "tags": ["contamination"],
+      "text": "SOMETHING ON YOUR HANDS.\n\nYOU CAN'T SEE IT.\n\nDO YOU WASH ONCE… OR UNTIL IT FEELS RIGHT?",
+      "choices": [
+        { "text": "Once.", "tags": { "contamination": 1 }, "beat": "reveal" },
+        { "text": "Until it feels right.", "tags": { "contamination": 3 }, "beat": "pressure" },
+        { "text": "I avoid touching anything.", "tags": { "contamination": 2, "claustrophobia": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_15",
+      "tier": 3,
+      "group": "broad",
+      "tags": ["bugs", "contamination"],
+      "text": "DO YOU KILL BUGS… OR REMOVE THEM?",
+      "choices": [
+        { "text": "Kill.", "tags": { "bugs": 2, "loss_of_control": 1 }, "beat": "reveal" },
+        { "text": "Remove.", "tags": { "bugs": 1 }, "beat": "reveal" },
+        { "text": "I can't do either.", "tags": { "bugs": 3 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_16",
+      "tier": 4,
+      "group": "broad",
+      "tags": ["uncanny"],
+      "text": "WHEN YOU HEAR YOUR NAME FROM ANOTHER ROOM…\n\nDO YOU ANSWER IMMEDIATELY?",
+      "choices": [
+        { "text": "Yes.", "tags": { "uncanny": 1 }, "claims": { "name_response": true }, "beat": "reveal" },
+        { "text": "No. I check first.", "tags": { "uncanny": 2, "surveillance": 1 }, "claims": { "name_response": false }, "beat": "pressure" },
+        { "text": "I never heard my name. Not really.", "tags": { "uncanny": 3 }, "claims": { "name_response": false }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_17",
+      "tier": 4,
+      "group": "broad",
+      "tags": ["loss_of_control"],
+      "text": "HAVE YOU EVER FELT THE URGE TO DO SOMETHING TERRIBLE… AND BEEN AFRAID OF YOURSELF?",
+      "choices": [
+        { "text": "Yes.", "tags": { "loss_of_control": 3, "death": 1 }, "beat": "pressure" },
+        { "text": "No.", "tags": { "loss_of_control": 1 }, "beat": "reveal" },
+        { "text": "I don't want to answer.", "tags": { "loss_of_control": 2, "surveillance": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_18",
+      "tier": 4,
+      "group": "broad",
+      "tags": ["surveillance"],
+      "text": "IF YOU WERE TOLD THIS INTERVIEW WILL BE SHOWN TO SOMEONE IMPORTANT…\n\nWOULD YOU LIE MORE OR LESS?",
+      "choices": [
+        { "text": "More.", "tags": { "surveillance": 2, "uncanny": 1 }, "beat": "reveal" },
+        { "text": "Less.", "tags": { "surveillance": 1 }, "beat": "reveal" },
+        { "text": "I would freeze.", "tags": { "loss_of_control": 2, "surveillance": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_19",
+      "tier": 4,
+      "group": "broad",
+      "tags": ["death"],
+      "text": "WOULD YOU RISK YOUR LIFE TO SAVE A STRANGER?",
+      "choices": [
+        { "text": "Yes.", "tags": { "death": 1, "loss_of_control": 1 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "death": 2 }, "beat": "reveal" },
+        { "text": "Depends what I lose.", "tags": { "death": 2, "loss_of_control": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "mid_20",
+      "tier": 4,
+      "group": "broad",
+      "tags": ["claustrophobia", "surveillance"],
+      "text": "YOU'RE IN A CROWDED PLACE.\n\nDO YOU FEEL SAFE BECAUSE THERE ARE PEOPLE… OR TRAPPED BECAUSE THERE ARE PEOPLE?",
+      "choices": [
+        { "text": "Safe.", "tags": { "surveillance": 1 }, "beat": "reveal" },
+        { "text": "Trapped.", "tags": { "claustrophobia": 2 }, "beat": "pressure" },
+        { "text": "Both at once.", "tags": { "claustrophobia": 2, "uncanny": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_21",
+      "tier": 5,
+      "group": "late",
+      "tags": ["death", "loss_of_control"],
+      "text": "IF SURVIVAL REQUIRED IT…\n\nWOULD YOU EAT YOUR FRIEND?",
+      "choices": [
+        { "text": "No.", "tags": { "death": 1 }, "claims": { "cannibalism": false }, "beat": "reveal" },
+        { "text": "Yes, if there was no other way.", "tags": { "death": 3, "loss_of_control": 2 }, "claims": { "cannibalism": true }, "beat": "pressure" },
+        { "text": "I don't know. That scares me.", "tags": { "death": 2, "loss_of_control": 3 }, "claims": { "cannibalism": "unknown" }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_22",
+      "tier": 5,
+      "group": "late",
+      "tags": ["surveillance", "uncanny"],
+      "text": "IF I SHOWED YOU A VIDEO OF YOU SLEEPING…\n\nWOULD YOU WATCH IT?",
+      "choices": [
+        { "text": "Yes.", "tags": { "surveillance": 2, "uncanny": 1 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "surveillance": 3 }, "beat": "pressure" },
+        { "text": "Only if I was alone.", "tags": { "surveillance": 2, "claustrophobia": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_23",
+      "tier": 5,
+      "group": "late",
+      "tags": ["contamination", "loss_of_control"],
+      "text": "DO YOU FEEL CLEANER AFTER WASHING… OR ONLY TEMPORARILY LESS DIRTY?",
+      "choices": [
+        { "text": "Cleaner.", "tags": { "contamination": 1 }, "beat": "reveal" },
+        { "text": "Temporarily less dirty.", "tags": { "contamination": 3, "uncanny": 1 }, "beat": "pressure" },
+        { "text": "I feel nothing.", "tags": { "loss_of_control": 2 }, "beat": "reveal" }
+      ]
+    },
+
+    {
+      "id": "dark_24",
+      "tier": 5,
+      "group": "late",
+      "tags": ["bugs", "uncanny"],
+      "text": "DO YOU EVER CHECK YOUR SKIN FOR THINGS THAT SHOULDN'T BE THERE?",
+      "choices": [
+        { "text": "Yes.", "tags": { "bugs": 3 }, "beat": "pressure" },
+        { "text": "No.", "tags": { "bugs": 1 }, "beat": "reveal" },
+        { "text": "I don't want to think about that.", "tags": { "bugs": 2, "uncanny": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_25",
+      "tier": 5,
+      "group": "late",
+      "tags": ["loss_of_control", "surveillance"],
+      "text": "DO YOU WANT TO BE UNDERSTOOD… OR LEFT ALONE?",
+      "choices": [
+        { "text": "Understood.", "tags": { "surveillance": 1, "loss_of_control": 1 }, "claims": { "needs_seen": true }, "beat": "reveal" },
+        { "text": "Left alone.", "tags": { "claustrophobia": 1, "surveillance": 2 }, "claims": { "needs_seen": false }, "beat": "pressure" },
+        { "text": "Both. It changes.", "tags": { "loss_of_control": 2, "uncanny": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_26",
+      "tier": 6,
+      "group": "late",
+      "tags": ["death"],
+      "text": "IF YOU COULD ERASE ONE PERSON FROM YOUR LIFE…\n\nWOULD YOU?",
+      "choices": [
+        { "text": "Yes.", "tags": { "death": 2, "loss_of_control": 1 }, "beat": "pressure" },
+        { "text": "No.", "tags": { "death": 1 }, "beat": "reveal" },
+        { "text": "I already have, in my head.", "tags": { "death": 3, "uncanny": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_27",
+      "tier": 6,
+      "group": "late",
+      "tags": ["surveillance"],
+      "text": "DO YOU BELIEVE YOU DESERVE PRIVACY?",
+      "choices": [
+        { "text": "Yes.", "tags": { "surveillance": 1 }, "claims": { "deserves_privacy": true }, "beat": "reveal" },
+        { "text": "No.", "tags": { "surveillance": 3, "loss_of_control": 1 }, "claims": { "deserves_privacy": false }, "beat": "pressure" },
+        { "text": "Not anymore.", "tags": { "surveillance": 3, "uncanny": 1 }, "claims": { "deserves_privacy": false }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_28",
+      "tier": 6,
+      "group": "late",
+      "tags": ["claustrophobia", "loss_of_control"],
+      "text": "IF A DOOR WON'T OPEN…\n\nDO YOU KEEP TRYING UNTIL YOUR HANDS HURT?",
+      "choices": [
+        { "text": "Yes.", "tags": { "claustrophobia": 2, "loss_of_control": 2 }, "beat": "pressure" },
+        { "text": "No. I step back.", "tags": { "claustrophobia": 1 }, "beat": "reveal" },
+        { "text": "I would break something.", "tags": { "loss_of_control": 3, "claustrophobia": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_29",
+      "tier": 6,
+      "group": "late",
+      "tags": ["uncanny"],
+      "text": "IF YOU HEAR YOUR OWN VOICE SAY SOMETHING YOU DIDN'T THINK…\n\nIS IT YOU?",
+      "choices": [
+        { "text": "Yes.", "tags": { "uncanny": 2 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "uncanny": 3, "loss_of_control": 2 }, "beat": "pressure" },
+        { "text": "I would pretend I didn't hear it.", "tags": { "uncanny": 2, "surveillance": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "dark_30",
+      "tier": 6,
+      "group": "late",
+      "tags": ["contamination", "death"],
+      "text": "WOULD YOU DRINK WATER IF YOU THOUGHT SOMETHING WAS IN IT… BUT YOU WERE DYING OF THIRST?",
+      "choices": [
+        { "text": "Yes.", "tags": { "death": 2, "contamination": 1 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "contamination": 3 }, "beat": "pressure" },
+        { "text": "I would try… and regret it.", "tags": { "death": 3, "contamination": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_31",
+      "tier": 7,
+      "group": "late",
+      "tags": ["surveillance", "uncanny"],
+      "text": "SAY THIS OUT LOUD:\n\n\"I AM ALONE.\"",
+      "choices": [
+        { "text": "…I am alone.", "tags": { "uncanny": 2, "surveillance": 1 }, "beat": "pressure" },
+        { "text": "No.", "tags": { "surveillance": 2 }, "beat": "reveal" },
+        { "text": "I can't.", "tags": { "uncanny": 3, "loss_of_control": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_32",
+      "tier": 7,
+      "group": "late",
+      "tags": ["loss_of_control"],
+      "text": "DO YOU EVER FEEL LIKE YOU'RE DOING THE SAME DAY AGAIN… WITH MINOR CHANGES?",
+      "choices": [
+        { "text": "Yes.", "tags": { "loss_of_control": 3, "uncanny": 2 }, "beat": "pressure" },
+        { "text": "No.", "tags": { "loss_of_control": 1 }, "beat": "reveal" },
+        { "text": "I refuse to answer that.", "tags": { "surveillance": 1, "loss_of_control": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_33",
+      "tier": 7,
+      "group": "late",
+      "tags": ["death"],
+      "text": "IF YOU KNEW YOU WOULD NOT BE PUNISHED…\n\nWOULD YOU CONFESS EVERYTHING?",
+      "choices": [
+        { "text": "Yes.", "tags": { "death": 1, "surveillance": 1 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "surveillance": 2, "loss_of_control": 2 }, "beat": "pressure" },
+        { "text": "I don't know what 'everything' means.", "tags": { "uncanny": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_34",
+      "tier": 7,
+      "group": "late",
+      "tags": ["bugs"],
+      "text": "YOU WAKE UP AND FEEL SOMETHING MOVE IN YOUR HAIR.\n\nDO YOU RIP IT OUT OR STAY STILL?",
+      "choices": [
+        { "text": "Rip it out.", "tags": { "bugs": 3, "loss_of_control": 1 }, "beat": "pressure" },
+        { "text": "Stay still.", "tags": { "bugs": 3, "claustrophobia": 1 }, "beat": "pressure" },
+        { "text": "I would run to light.", "tags": { "bugs": 2, "surveillance": 1 }, "beat": "reveal" }
+      ]
+    },
+
+    {
+      "id": "late_35",
+      "tier": 7,
+      "group": "late",
+      "tags": ["claustrophobia"],
+      "text": "WHEN YOU ARE UNDER A BLANKET…\n\nDO YOU EVER FEEL LIKE THE AIR IS GETTING THINNER?",
+      "choices": [
+        { "text": "Yes.", "tags": { "claustrophobia": 3 }, "beat": "pressure" },
+        { "text": "No.", "tags": { "claustrophobia": 1 }, "beat": "reveal" },
+        { "text": "Only when I'm anxious.", "tags": { "claustrophobia": 2, "loss_of_control": 1 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_36",
+      "tier": 8,
+      "group": "final",
+      "tags": ["death", "loss_of_control"],
+      "text": "YOUR FRIEND IS DYING.\n\nYOU CAN SAVE THEM OR SAVE YOURSELF.\n\nCHOOSE.",
+      "choices": [
+        { "text": "Save them.", "tags": { "death": 2, "loss_of_control": 2 }, "beat": "pressure" },
+        { "text": "Save myself.", "tags": { "death": 3, "loss_of_control": 3 }, "beat": "pressure" },
+        { "text": "I can't choose.", "tags": { "loss_of_control": 4 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_37",
+      "tier": 8,
+      "group": "final",
+      "tags": ["surveillance"],
+      "text": "IF I ASKED YOU TO PROVE YOU ARE HUMAN…\n\nWHAT WOULD YOU SHOW ME FIRST?",
+      "choices": [
+        { "text": "My fear.", "tags": { "surveillance": 1, "uncanny": 1 }, "beat": "reveal" },
+        { "text": "My pain.", "tags": { "death": 1, "loss_of_control": 2 }, "beat": "pressure" },
+        { "text": "My memories.", "tags": { "surveillance": 2, "loss_of_control": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_38",
+      "tier": 8,
+      "group": "final",
+      "tags": ["uncanny"],
+      "text": "DO YOU BELIEVE YOUR THOUGHTS ARE PRIVATE…\n\nOR ONLY QUIET?",
+      "choices": [
+        { "text": "Private.", "tags": { "surveillance": 1 }, "claims": { "thoughts_private": true }, "beat": "reveal" },
+        { "text": "Only quiet.", "tags": { "surveillance": 3, "uncanny": 2 }, "claims": { "thoughts_private": false }, "beat": "pressure" },
+        { "text": "Neither. They belong to something else.", "tags": { "uncanny": 4, "loss_of_control": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_39",
+      "tier": 8,
+      "group": "final",
+      "tags": ["contamination"],
+      "text": "IF YOUR HANDS WERE PERMANENTLY STAINED…\n\nWOULD YOU HIDE THEM OR SHOW THEM?",
+      "choices": [
+        { "text": "Hide them.", "tags": { "contamination": 3, "surveillance": 1 }, "beat": "pressure" },
+        { "text": "Show them.", "tags": { "contamination": 2 }, "beat": "reveal" },
+        { "text": "I would stop using them.", "tags": { "loss_of_control": 3, "contamination": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_40",
+      "tier": 9,
+      "group": "final",
+      "tags": ["uncanny", "surveillance"],
+      "text": "FINAL VERIFICATION:\n\nARE YOU {name}… OR ARE YOU PRETENDING TO BE {name}?",
+      "choices": [
+        { "text": "I am {name}.", "tags": { "surveillance": 2, "uncanny": 1 }, "claims": { "identity_stable": true }, "beat": "pressure" },
+        { "text": "I'm pretending.", "tags": { "uncanny": 4, "loss_of_control": 2 }, "claims": { "identity_stable": false }, "beat": "pressure" },
+        { "text": "I don't know anymore.", "tags": { "loss_of_control": 4, "uncanny": 2 }, "claims": { "identity_stable": false }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_41",
+      "tier": 9,
+      "group": "final",
+      "tags": ["death"],
+      "text": "IF YOU HAD TO CHOOSE YOUR LAST WORDS…\n\nWOULD THEY BE TRUE?",
+      "choices": [
+        { "text": "Yes.", "tags": { "death": 2 }, "beat": "reveal" },
+        { "text": "No.", "tags": { "death": 3, "surveillance": 1 }, "beat": "pressure" },
+        { "text": "I wouldn't speak.", "tags": { "death": 2, "uncanny": 2 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "late_42",
+      "tier": 9,
+      "group": "final",
+      "tags": ["claustrophobia", "surveillance"],
+      "text": "YOU HEAR FOOTSTEPS OUTSIDE THE DOOR.\n\nDO YOU HIDE OR OPEN IT?",
+      "choices": [
+        { "text": "Hide.", "tags": { "claustrophobia": 3, "surveillance": 2 }, "beat": "pressure" },
+        { "text": "Open it.", "tags": { "surveillance": 2, "loss_of_control": 2 }, "beat": "pressure" },
+        { "text": "I lock it and wait.", "tags": { "claustrophobia": 4 }, "beat": "pressure" }
+      ]
+    },
+
+    {
+      "id": "final_43",
+      "tier": 10,
+      "group": "final",
+      "tags": ["uncanny", "death"],
+      "text": "END.\n\nYOU HAVE BEEN CATEGORIZED.\n\nDO YOU ACCEPT YOUR RESULT?",
+      "choices": [
+        { "text": "Yes.", "tags": { "surveillance": 1 }, "beat": "milestone" },
+        { "text": "No.", "tags": { "loss_of_control": 2, "uncanny": 1 }, "beat": "pressure" },
+        { "text": "Tell me what you saw.", "tags": { "surveillance": 2, "uncanny": 2 }, "beat": "pressure" }
+      ]
+    }
+  ],
+
+  "endings": [
+    {
+      "key": "bugs",
+      "text": "RESULT: INFESTATION RESPONSE.\n\nYou monitor your body the way a person monitors a house at night.\nThe smallest movement becomes a verdict.\n\nWe did not place the fear in you.\nWe only asked where it already lived."
+    },
+    {
+      "key": "claustrophobia",
+      "text": "RESULT: ENCLOSURE RESPONSE.\n\nYou do not fear small spaces.\nYou fear the moment you realize you can't choose your exit.\n\nBreathe.\nCount.\nIt will not make the walls stop listening."
+    },
+    {
+      "key": "surveillance",
+      "text": "RESULT: OBSERVATION RESPONSE.\n\nYou act as if you are watched.\nEven when you deny it.\nEspecially when you deny it.\n\nSmile.\nIt improves the footage."
+    },
+    {
+      "key": "uncanny",
+      "text": "RESULT: WRONGNESS RESPONSE.\n\nYou can feel it: the slight mismatch.\nA face too still. A voice too clean.\nA moment too perfect.\n\nSomething has your shape.\nIt is learning your habits."
+    },
+    {
+      "key": "death",
+      "text": "RESULT: TERMINATION RESPONSE.\n\nYou don’t fear dying.\nYou fear what dying reveals.\n\nWhen the lights go out,\nyou will finally learn what was looking back."
+    },
+    {
+      "key": "loss_of_control",
+      "text": "RESULT: CONTROL RESPONSE.\n\nYou are afraid of the hand that moves before you decide.\nThe thought that arrives uninvited.\nThe version of you that keeps going.\n\nWe can work with that.\nWe already are."
+    },
+    {
+      "key": "contamination",
+      "text": "RESULT: CONTAMINATION RESPONSE.\n\nYou are not afraid of dirt.\nYou are afraid of what dirt means.\nThat something touched you.\nThat something stayed.\n\nYou will wash.\nAnd still feel it.\nBecause it isn't on your skin."
+    }
+  ]
+}

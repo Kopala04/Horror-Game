@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NO, I'M NOT A HUMAN</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- MENU SCREEN -->
+    <div id="menu" class="screen on">
+        <div class="menu-bg"></div>
+
+        <div class="menu-title">
+            <div class="t1">NO</div>
+            <div class="t2">I'M NOT</div>
+            <div class="t3">A HUMAN</div>
+        </div>
+
+        <div class="menu-list">
+            <button class="menu-item" data-action="play">PLAY</button>
+            <button class="menu-item" data-action="settings">SETTINGS</button>
+            <button class="menu-item" data-action="credits">CREDITS</button>
+            <button class="menu-item" data-action="support">SUPPORT US</button>
+        </div>
+
+        <div class="menu-hint">Press Enter</div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game" class="screen">
+        <div id="fx" class="fx-layer"></div>
+
+        <div class="bg"></div>
+        <div class="noise"></div>
+        <div class="vignette"></div>
+
+        <main class="shell" id="gameContainer">
+            <header class="topbar">
+                <div class="brand">
+                    <span class="dot"></span>
+                    <span class="title">INTERVIEW TERMINAL</span>
+                </div>
+                <div class="status">
+                    <span class="pill" id="clock">00:00</span>
+                    <span class="pill">SECURE</span>
+                </div>
+            </header>
+
+            <section class="panel">
+                <div class="panel__hdr">
+                    <div class="label">SUBJECT</div>
+                    <div class="value" id="subject">UNKNOWN</div>
+                </div>
+
+                <div class="dialog">
+                    <div class="speaker">SYSTEM</div>
+                    <div class="text" id="question"></div>
+                    <div class="cursor" aria-hidden="true"></div>
+                </div>
+
+                <div class="choices" id="choices"></div>
+
+                <footer class="hint">
+                    <span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span
+                        class="kbd">4</span>
+                    <span class="muted">Choose carefully. The system remembers.</span>
+                </footer>
+            </section>
+
+            <section class="right">
+                <div class="card">
+                    <div class="card__title">AMBIENCE</div>
+                    <button class="btn" id="audioBtn">Enable Audio</button>
+                    <div class="small muted">Headphones recommended.</div>
+                </div>
+                <div class="card">
+                    <div class="card__title">OBSERVATIONS</div>
+                    <div class="log" id="log"></div>
+                </div>
+            </section>
+        </main>
+
+        <div class="flash" id="flash"></div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings" class="modal">
+        <div class="modal-card">
+            <div class="modal-title">SETTINGS</div>
+
+            <label class="row">
+                <span>Audio</span>
+                <input id="optAudio" type="checkbox" checked />
+            </label>
+
+            <label class="row">
+                <span>Master Volume</span>
+                <input id="optVol" type="range" min="0" max="100" value="85" />
+            </label>
+
+            <label class="row">
+                <span>Effects Intensity</span>
+                <input id="optFx" type="range" min="0" max="100" value="70" />
+            </label>
+
+            <label class="row">
+                <span>Reduce Motion</span>
+                <input id="optReduceMotion" type="checkbox" />
+            </label>
+
+            <div class="modal-actions">
+                <button id="btnCloseSettings" class="menu-item small">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREDITS MODAL -->
+    <div id="credits" class="modal">
+        <div class="modal-card">
+            <div class="modal-title">CREDITS</div>
+            <div class="modal-text">
+                Created by: Aleksandre<br />
+                Audio: Your licensed / CC0 sources<br />
+                Engine: Web (HTML/CSS/JS)
+            </div>
+            <div class="modal-actions">
+                <button id="btnCloseCredits" class="menu-item small">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORT MODAL -->
+    <div id="support" class="modal">
+        <div class="modal-card">
+            <div class="modal-title">SUPPORT US</div>
+            <div class="modal-text">
+                If you liked the project, you can support development.<br />
+                (Add your link later)
+            </div>
+            <div class="modal-actions">
+                <button id="btnCloseSupport" class="menu-item small">BACK</button>
+            </div>
+        </div>
+    </div>
+    <!-- BRIEFING MODAL -->
+    <div id="briefing" class="modal">
+        <div class="modal-card">
+            <div class="modal-title">NOTICE</div>
+            <div class="modal-text">
+                This is a psychological interview simulation.<br /><br />
+                Your answers influence the questions you receive and the intensity of audiovisual effects.<br />
+                The system will make a determination after ~5 minutes.<br /><br />
+                Use headphones. You can reduce effects in Settings.
+            </div>
+            <div class="modal-actions">
+                <button id="btnBegin" class="menu-item small">BEGIN</button>
+            </div>
+        </div>
+    </div>
+    <!-- NAME MODAL -->
+    <div id="nameModal" class="modal">
+        <div class="modal-card">
+            <div class="modal-title">IDENTIFICATION</div>
+
+            <div class="modal-text">
+                Enter your name.<br />
+                <span style="opacity:.75">Use 2–24 characters. Letters, numbers, space, - and _ allowed.</span>
+            </div>
+
+            <div class="row" style="border-bottom:none;">
+                <input id="nameInput" type="text" placeholder="Type here..." autocomplete="off"
+                    style="flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,0,0,.18); background:rgba(0,0,0,.35); color:rgba(255,255,255,.85); outline:none;" />
+            </div>
+
+            <div id="nameError" class="modal-text" style="color: rgba(255,120,120,.95); display:none; padding-top:0;">
+                Invalid name.
+            </div>
+
+            <div class="modal-actions" style="gap:12px;">
+                <button id="btnNameSkip" class="menu-item small" type="button">SKIP</button>
+                <button id="btnNameConfirm" class="menu-item small" type="button">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="app.js"></script>
+</body>
+
+</html>
